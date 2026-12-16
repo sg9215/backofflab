@@ -1,0 +1,25 @@
+# An agent hammering an LLM provider: the provider answers 429 with a
+# Retry-After hint. The policy must honor it or the rehearsal fails.
+name: agent-429-storm
+timeline:
+  - outcome: rate_limited
+    error: "429 too many requests"
+    retry_after: 1.0
+  - outcome: rate_limited
+    error: "429 still saturating quota"
+    retry_after: 0.5
+  - success
+policy:
+  kind: exponential
+  base: 0.25
+  multiplier: 2.0
+  max_delay: 4.0
+  jitter: equal
+  honor_retry_after: true
+  max_attempts: 4
+asserts:
+  eventually_succeeds: true
+  retry_after_honored: true
+  total_backoff_max: 6.0
+seed: 7
+repeat: 4

@@ -1,0 +1,25 @@
+# A flaky downstream API: two transient failures, then success.
+# Verifies that a fixed-delay policy gets through with room to spare.
+name: flaky-api
+timeline:
+  - outcome: timeout
+    error: "connect timeout after 2s"
+  - outcome: failure
+    error: "502 bad gateway"
+  - success
+exhaust_outcome: failure
+policy:
+  kind: exponential
+  base: 0.1
+  multiplier: 2.0
+  max_delay: 2.0
+  jitter: full
+  max_attempts: 5
+asserts:
+  eventually_succeeds: true
+  attempts_max: 5
+  no_immediate_retry: true
+  delays_within: [0.0, 2.0]
+  total_backoff_max: 4.0
+seed: 42
+repeat: 3

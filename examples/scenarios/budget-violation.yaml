@@ -1,0 +1,23 @@
+# Demonstration of a FAILING rehearsal: this policy is configured with a
+# total-backoff budget it can never satisfy (base 0.5 x 3 retries >= 1.05s
+# but the budget is 0.5s). The demo run EXPECTS this verdict to be FAIL —
+# it proves backofflab catches retry storms instead of always saying PASS.
+name: budget-violation-demo
+timeline:
+  - outcome: failure
+    error: "503 service unavailable"
+  - outcome: failure
+    error: "503 service unavailable"
+  - outcome: failure
+    error: "503 giving up for good"
+policy:
+  kind: exponential
+  base: 0.5
+  multiplier: 2.0
+  max_delay: 10.0
+  jitter: none
+  max_attempts: 3
+asserts:
+  eventually_succeeds: true
+  total_backoff_max: 0.5
+seed: 1
