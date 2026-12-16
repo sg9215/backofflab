@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "backofflab"
+version = "1.0.0"
+description = "Deterministic failure-timeline rehearsal for retry and backoff logic - offline, seeded, no sleeps."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "sg9215" }]
+keywords = ["retry", "backoff", "jitter", "testing", "resilience", "chaos", "rate-limit", "deterministic"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Testing",
+    "Topic :: System :: Recovery Tools",
+]
+dependencies = ["pyyaml>=6.0"]
+
+[project.scripts]
+backofflab = "backofflab.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["backofflab*"]
